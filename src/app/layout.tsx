@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Syne } from "next/font/google";
+import { ConditionalSiteNav } from "@/components/ConditionalSiteNav";
 import { SiteSessionProvider } from "@/hooks/useSiteSession";
 import { KickChatProvider } from "@/hooks/KickChatProvider";
 import "./globals.css";
@@ -17,9 +18,9 @@ const body = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Blakjac21 | Kick",
+  title: "Blakjac21 | Gambling Streams on Kick",
   description:
-    "Official site for Blakjac21 — gambling streams live on Kick. Watch live or catch the latest VOD.",
+    "Official site for Blakjac21 — high-stakes gambling streams, bonus hunts, giveaways, and community games live on Kick.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -47,7 +48,10 @@ export default function RootLayout({
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <SiteSessionProvider>
-          <KickChatProvider>{children}</KickChatProvider>
+          <KickChatProvider>
+            <ConditionalSiteNav />
+            {children}
+          </KickChatProvider>
         </SiteSessionProvider>
       </body>
     </html>

@@ -44,6 +44,14 @@
   overflow: visible;
 }
 
+.navSlot {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  backdrop-filter: blur(18px);
+}
+
 .topLeft {
   display: flex;
   align-items: center;
@@ -115,8 +123,10 @@
 }
 
 .hero {
+  position: relative;
   flex: 1;
   padding: 0.35rem 0 1rem;
+  overflow: hidden;
 }
 
 .heroGrid {
@@ -129,6 +139,8 @@
 }
 
 .brandBlock {
+  position: relative;
+  z-index: 1;
   grid-area: brand;
   padding-top: 0.5rem;
   max-width: 52rem;
@@ -186,6 +198,8 @@
 }
 
 .playerBleed {
+  position: relative;
+  z-index: 1;
   grid-area: player;
   justify-self: end;
   align-self: start;

@@ -1,0 +1,120 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.chip {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--on-accent);
+  border: 3px dashed color-mix(in srgb, var(--gold) 70%, white);
+  background:
+    radial-gradient(circle at 35% 30%, #fff8e8 0%, var(--gold) 42%, #c9a227 100%);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+  opacity: 0.55;
+  animation: chipFloat 7s ease-in-out infinite;
+}
+
+.chip:nth-child(2) {
+  animation-delay: -2s;
+  transform: scale(0.9);
+}
+
+.chip:nth-child(3) {
+  animation-delay: -4s;
+  transform: scale(1.05);
+}
+
+.chip:nth-child(4) {
+  animation-delay: -1.5s;
+  transform: scale(0.85);
+}
+
+.suit {
+  position: absolute;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  opacity: 0.06;
+  animation: suitDrift 12s ease-in-out infinite;
+}
+
+.suit:nth-child(5) {
+  top: 8%;
+  left: 18%;
+}
+
+.suit:nth-child(6) {
+  top: 55%;
+  right: 22%;
+  color: var(--live);
+}
+
+.suit:nth-child(7) {
+  bottom: 18%;
+  left: 28%;
+  color: var(--live);
+}
+
+.suit:nth-child(8) {
+  top: 38%;
+  right: 14%;
+}
+
+.feltEdge {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--felt) 80%, var(--accent)) 20%,
+    color-mix(in srgb, var(--felt) 80%, var(--accent)) 80%,
+    transparent
+  );
+  opacity: 0.7;
+}
+
+@keyframes chipFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes suitDrift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .chip {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.52rem;
+    opacity: 0.35;
+  }
+
+  .suit {
+    opacity: 0.04;
+  }
+}

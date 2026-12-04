@@ -6,7 +6,8 @@
   --accent: #22e0ff;
   --accent-soft: #0bb4e0;
   --live: #ff4d5a;
-  --gold: #7ee8ff;
+  --gold: #f5d76e;
+  --gold-soft: #c9a227;
   --text: #eef9ff;
   --text-muted: #9bb6c7;
   --text-dim: #627a8a;
@@ -45,9 +46,9 @@ body {
   color: var(--text);
   background:
     radial-gradient(circle at 15% 10%, rgba(34, 224, 255, 0.12), transparent 28%),
-    radial-gradient(circle at 85% 18%, rgba(11, 180, 224, 0.08), transparent 24%),
-    radial-gradient(circle at 50% 100%, rgba(10, 61, 82, 0.35), transparent 40%),
-    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+    radial-gradient(circle at 85% 18%, rgba(245, 215, 110, 0.06), transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(10, 61, 82, 0.45), transparent 40%),
+    linear-gradient(180deg, var(--bg-1) 0%, #03120c 55%, var(--bg-0) 100%);
   font-family: var(--font-body);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
