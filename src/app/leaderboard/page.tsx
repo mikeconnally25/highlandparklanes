@@ -29,6 +29,7 @@ export default function LeaderboardPage() {
         <h1 className={styles.title}>Leaderboard</h1>
         <p className={styles.lead}>
           Top wagered players under the Blakjac21 code for the current month.
+          Monthly prizes run from $3,500 for 1st down to $25 for 10th.
           Rankings pull live from the affiliate sheet and refresh automatically
           as it updates.
         </p>

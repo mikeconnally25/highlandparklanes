@@ -4,6 +4,8 @@ import { maskUsername } from "@/lib/wagered-leaderboard";
 import { useWageredLeaderboard } from "@/hooks/useWageredLeaderboard";
 import styles from "./WageredLeaderboard.module.css";
 
+const PRIZES = [3500, 1500, 750, 550, 300, 150, 100, 75, 50, 25] as const;
+
 function formatUpdatedAt(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
@@ -11,40 +13,30 @@ function formatUpdatedAt(iso: string): string {
   }).format(new Date(iso));
 }
 
+function placeLabel(rank: number): string {
+  if (rank === 1) return "1st";
+  if (rank === 2) return "2nd";
+  if (rank === 3) return "3rd";
+  return `${rank}th`;
+}
+
+function formatPrize(amount: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
 export function WageredLeaderboard() {
   const { data, error, loading } = useWageredLeaderboard();
 
-  if (loading && !data) {
-    return (
-      <div className={styles.wrap}>
-        <p className={styles.status}>Loading leaderboard…</p>
-      </div>
-    );
-  }
-
-  if (error && !data) {
-    return (
-      <div className={styles.wrap}>
-        <p className={styles.error} role="alert">
-          {error}
-        </p>
-      </div>
-    );
-  }
-
-  if (!data || data.entries.length === 0) {
-    return (
-      <div className={styles.wrap}>
-        <p className={styles.status}>
-          No wagered leaderboard data for the current month yet.
-        </p>
-      </div>
-    );
-  }
+  const entries = data?.entries ?? [];
+  const byRank = new Map(entries.map((entry) => [entry.rank, entry]));
 
   return (
     <div className={styles.wrap}>
-      {data.periodLabel ? (
+      {data?.periodLabel ? (
         <p className={styles.period}>
           Current month: {data.periodLabel}
           {data.periodStart && data.periodEnd
@@ -53,23 +45,53 @@ export function WageredLeaderboard() {
         </p>
       ) : null}
 
+      {loading && !data ? (
+        <p className={styles.status}>Loading leaderboard…</p>
+      ) : null}
+
+      {error && !data ? (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      {!loading && !error && entries.length === 0 ? (
+        <p className={styles.status}>
+          No wagered leaderboard data for the current month yet.
+        </p>
+      ) : null}
+
+      <div className={styles.head} aria-hidden>
+        <span>Place</span>
+        <span>Player</span>
+        <span>Wagered</span>
+        <span>Prize</span>
+      </div>
+
       <ol className={styles.list} aria-label="Top 10 wagered leaderboard">
-        {data.entries.map((entry) => (
-          <li
-            key={`${entry.rank}-${entry.userName}`}
-            className={styles.item}
-            data-rank={entry.rank <= 3 ? entry.rank : undefined}
-          >
-            <span className={styles.rank}>{entry.rank}</span>
-            <span className={styles.userName}>{maskUsername(entry.userName)}</span>
-            <span className={styles.wagered}>{entry.wagered}</span>
-          </li>
-        ))}
+        {PRIZES.map((prize, index) => {
+          const rank = index + 1;
+          const entry = byRank.get(rank);
+          return (
+            <li
+              key={rank}
+              className={styles.item}
+              data-rank={rank <= 3 ? rank : undefined}
+            >
+              <span className={styles.rank}>{placeLabel(rank)}</span>
+              <span className={styles.userName}>
+                {entry ? maskUsername(entry.userName) : "Open"}
+              </span>
+              <span className={styles.wagered}>{entry ? entry.wagered : "—"}</span>
+              <span className={styles.prize}>{formatPrize(prize)}</span>
+            </li>
+          );
+        })}
       </ol>
 
       <p className={styles.meta}>
         Top 10 wagered this month · auto-refreshes every minute
-        {data.updatedAt ? ` · Updated ${formatUpdatedAt(data.updatedAt)}` : ""}
+        {data?.updatedAt ? ` · Updated ${formatUpdatedAt(data.updatedAt)}` : ""}
       </p>
 
       {error ? (
